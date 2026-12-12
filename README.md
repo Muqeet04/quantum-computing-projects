@@ -1,7 +1,7 @@
 # Quantum Computing Projects
 
 Hands-on projects from my path learning quantum computing from scratch with **Qiskit 2.x**.
-Every project runs on a local simulator. Real IBM quantum hardware is optional.
+Project 1 runs on a local simulator. No IBM account or quantum hardware is needed.
 
 | # | Project | Concepts | Status |
 |---|---------|----------|--------|
@@ -15,7 +15,9 @@ Every project runs on a local simulator. Real IBM quantum hardware is optional.
 
 ```bash
 python -m venv qenv
-# Windows: qenv\Scripts\activate      macOS/Linux: source qenv/bin/activate
+# macOS/Linux:
+source qenv/bin/activate
+# Windows PowerShell (instead): .\qenv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
@@ -25,7 +27,7 @@ pip install -r requirements.txt
 python p1-quantum-coin-bell/p1_quantum_coin_bell.py
 ```
 
-| Experiment | Circuit | Expected | Got (1,000 shots) |
+| Experiment | Circuit | Expected | Example result |
 |---|---|---|---|
 | Quantum coin | H | ~50/50 | `{'0': 501, '1': 499}` |
 | Interference | H, H | always `0` | `{'0': 1000}` |
@@ -33,6 +35,6 @@ python p1-quantum-coin-bell/p1_quantum_coin_bell.py
 | GHZ (3 qubits) | H, CNOT, CNOT | only `000` / `111` | `{'000': 472, '111': 528}` |
 | Biased coin | RY(θ) | P(1) = sin²(θ/2) | matches within 0.04 |
 
-The script checks each result automatically. Counts change slightly every run because measurement is random.
+The script prints a PASS/FAIL check for each experiment. The first four experiments use 1,000 shots each; the biased coin uses 4,000 shots per angle. Your counts will vary between runs.
 
 ![Bell state histogram](p1-quantum-coin-bell/p1_bell.png)
